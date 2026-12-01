@@ -20,7 +20,7 @@ use SilverStripe\Forms\GridField\GridFieldConfig_RecordEditor;
  */
 class TimelinePage extends Page
 {
-    private static $icon_class = 'font-icon-clock';
+    private static $cms_icon_class = 'font-icon-clock';
 
     private static $table_name = 'TimelinePage';
 

@@ -108,7 +108,7 @@ class CarouselItem extends DataObject
         return $fields;
     }
 
-    public function forTemplate()
+    public function forTemplate(): string
     {
         return $this->renderWith(str_replace('\\', '/', static::class));
     }

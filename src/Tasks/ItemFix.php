@@ -4,18 +4,21 @@ declare(strict_types=1);
 
 namespace Sunnysideup\Timeline\Tasks;
 
+use Symfony\Component\Console\Input\InputInterface;
+use SilverStripe\PolyExecution\PolyOutput;
+use Symfony\Component\Console\Command\Command;
 use SilverStripe\Dev\BuildTask;
 use SilverStripe\ORM\DB;
 
 class ItemFix extends BuildTask
 {
-    private static $segment = 'timelineitemfix';
+    protected static string $commandName = 'timelineitemfix';
 
-    protected $title = "Timeline Carousel Item Fixes";
+    protected string $title = "Timeline Carousel Item Fixes";
 
-    protected $description = "Makes the align with new setup.";
+    protected static string $description = "Makes the align with new setup.";
 
-    public function run($request)
+    protected function execute(InputInterface $input, PolyOutput $output): int
     {
         DB::query(
             'UPDATE "CarouselItem"
@@ -50,6 +53,7 @@ class ItemFix extends BuildTask
                 ("SummaryCarouselItem"."Summary" IS NOT NULL AND  "SummaryCarouselItem"."Summary" <> \'\');
         '
         );
+        return Command::SUCCESS;
     }
 
 }
