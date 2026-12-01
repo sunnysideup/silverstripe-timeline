@@ -9,7 +9,6 @@ use SilverStripe\Forms\DropdownField;
 use Sunnysideup\Timeline\Model\TimelineEntry;
 use SilverStripe\ORM\DataObject;
 use Sunnysideup\DataObjectSorter\DataObjectOneFieldUpdateController;
-use Sunnysideup\SelectedColourPicker\Forms\SelectedColourPickerFormFieldDropdown;
 use Sunnysideup\Timeline\Model\CarouselItems\SummaryCarouselItem;
 use Sunnysideup\Timeline\Model\Fields\TimelineBackgroundColour;
 
@@ -99,7 +98,7 @@ class CarouselItem extends DataObject
                                 $fieldName,
                                 'TimelineEntryID = ' . $this->TimelineEntryID,
                                 '',
-                                'Edit the \''.$fieldTitle.'\' field for all \''.$this->i18n_plural_name().'\' for \''.$this->TimelineEntry()->Title.'\''
+                                "Edit the '".$fieldTitle."' field for all '".$this->plural_name()."' for '".$this->TimelineEntry()->Title."'"
                             )
                         ])
                     )
@@ -111,7 +110,7 @@ class CarouselItem extends DataObject
 
     public function forTemplate()
     {
-        return $this->renderWith(str_replace('\\', '/', get_class($this)));
+        return $this->renderWith(str_replace('\\', '/', static::class));
     }
 
     public function getAvailableTypes(): array

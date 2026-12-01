@@ -4,8 +4,6 @@ namespace Sunnysideup\Timeline\Model\CarouselItems;
 
 use Sunnysideup\Timeline\Model\CarouselItem;
 use Sunnysideup\Timeline\Model\CarouselItems\SubItems\CarouselRelatedDocument;
-use SilverStripe\Forms\GridField\GridField;
-use SilverStripe\Forms\GridField\GridFieldConfig_RecordEditor;
 use SilverStripe\Forms\LiteralField;
 use Symbiote\GridFieldExtensions\GridFieldOrderableRows;
 
@@ -34,6 +32,7 @@ class RelatedDocumentsCarouselItem extends CarouselItem
     private static $summary_fields = [
         'RelatedDocuments.Count' => 'Number of Docs',
     ];
+
     private static $casting = [
         'StyleClass' => 'Varchar',
     ];

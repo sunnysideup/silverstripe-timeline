@@ -1,11 +1,10 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Sunnysideup\Timeline\Pages;
 
-use SilverStripe\CMS\Controllers\ContentController;
-use Sunnysideup\Timeline\Model\TimelineEntry;
 use PageController;
-use SilverStripe\Control\Director;
 use SilverStripe\View\Requirements;
 
 /**

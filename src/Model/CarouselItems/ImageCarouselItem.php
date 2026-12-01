@@ -1,14 +1,13 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Sunnysideup\Timeline\Model\CarouselItems;
 
 use Sheadawson\Linkable\Forms\LinkField;
 use Sheadawson\Linkable\Models\Link;
 use Sunnysideup\Timeline\Model\CarouselItem;
 use SilverStripe\Assets\Image;
-use SilverStripe\Forms\CompositeValidator;
-use SilverStripe\Forms\RequiredFields;
-use SilverStripe\Forms\TextField;
 use Sunnysideup\PerfectCmsImages\Forms\PerfectCmsImagesUploadField;
 
 /**
@@ -72,6 +71,7 @@ class ImageCarouselItem extends CarouselItem
         $fields->removeByName('Type');
         return $fields;
     }
+
     // public function getCMSCompositeValidator(): CompositeValidator
     // {
     //     $compositeValidator = parent::getCMSCompositeValidator();

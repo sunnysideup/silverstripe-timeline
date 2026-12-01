@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Sunnysideup\Timeline\Model\CarouselItems;
 
 use Sunnysideup\Timeline\Model\CarouselItem;
@@ -26,6 +28,7 @@ class SummaryCarouselItem extends CarouselItem
     private static $table_name = 'SummaryCarouselItem';
 
     private static $has_icon = false;
+
     private static $db = [
     ];
 
