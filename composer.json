@@ -21,15 +21,15 @@
   ],
   "require": {
     "silverstripe/framework": "^4.0 || ^5.0",
-    "sunnysideup/selected-colour-picker": "5.x-dev",
-    "sunnysideup/perfect_cms_images": "5.x-dev",
+    "sunnysideup/selected-colour-picker": "dev-main",
+    "sunnysideup/perfect_cms_images": "dev-main",
     "sheadawson/silverstripe-linkable": "*",
     "unclecheese/display-logic": "*",
     "symbiote/silverstripe-gridfieldextensions": "*",
-    "sunnysideup/dataobjectsorter": "5.x-dev"
+    "sunnysideup/dataobjectsorter": "dev-main"
   },
   "require-dev": {
-    "sunnysideup/sswebpack_engine_only": "5.x-dev"
+    "sunnysideup/sswebpack_engine_only": "dev-main"
   },
   "autoload": {
     "psr-4": {
