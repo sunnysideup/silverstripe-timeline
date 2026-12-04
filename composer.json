@@ -20,13 +20,9 @@
     }
   ],
   "require": {
-    "silverstripe/framework": "^4.0 || ^5.0",
-    "sunnysideup/selected-colour-picker": "dev-main",
-    "sunnysideup/perfect_cms_images": "dev-main",
-    "sheadawson/silverstripe-linkable": "*",
-    "unclecheese/display-logic": "*",
-    "symbiote/silverstripe-gridfieldextensions": "*",
-    "sunnysideup/dataobjectsorter": "dev-main"
+    "silverstripe/framework": "^6.0",
+    "unclecheese/display-logic": "^4.0",
+    "symbiote/silverstripe-gridfieldextensions": "^5.2"
   },
   "require-dev": {
     "sunnysideup/sswebpack_engine_only": "dev-main"
@@ -57,5 +53,11 @@
   ],
   "config": {
     "sort-packages": true
+  },
+  "suggest": {
+    "sunnysideup/selected-colour-picker": "Removed by the Silverstripe 6 upgrade, not compatible yet (branch-not-compatible). Was dev-main in require. Fix it by hand, then run: composer require sunnysideup/selected-colour-picker:dev-main",
+    "sunnysideup/perfect_cms_images": "Removed by the Silverstripe 6 upgrade, not compatible yet (branch-not-compatible). Was dev-main in require. Fix it by hand, then run: composer require sunnysideup/perfect_cms_images:dev-main",
+    "sheadawson/silverstripe-linkable": "Removed by the Silverstripe 6 upgrade, not compatible yet (no-compatible-stable-release). Was * in require. Fix it by hand, then run: composer require sheadawson/silverstripe-linkable:*",
+    "sunnysideup/dataobjectsorter": "Removed by the Silverstripe 6 upgrade, not compatible yet (branch-not-compatible). Was dev-main in require. Fix it by hand, then run: composer require sunnysideup/dataobjectsorter:dev-main"
   }
 }
