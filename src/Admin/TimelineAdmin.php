@@ -5,7 +5,6 @@ namespace Sunnysideup\Timeline\Admin;
 use Sunnysideup\Timeline\Model\TimelineEntry;
 use SilverStripe\Admin\ModelAdmin;
 use SilverStripe\Forms\LiteralField;
-use SilverStripe\ORM\DataObject;
 use Sunnysideup\Timeline\Model\CarouselItem;
 use Sunnysideup\Timeline\Pages\TimelinePage;
 
@@ -33,7 +32,7 @@ class TimelineAdmin extends ModelAdmin
     public function getEditForm($id = null, $fields = null)
     {
         $form = parent::getEditForm($id, $fields);
-        $page = DataObject::get_one(TimelinePage::class, ['ShowAll' => true]);
+        $page = TimelinePage::get()->setUseCache(true)->filter(['ShowAll' => true])->first();
         if($page) {
             $form->Fields()->push(
                 LiteralField::create(
