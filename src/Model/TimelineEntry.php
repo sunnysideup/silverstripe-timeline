@@ -8,19 +8,14 @@ use Sunnysideup\Timeline\Blocks\TimelineBlock;
 use Sunnysideup\Timeline\Model\CarouselItem;
 use Sheadawson\Linkable\Forms\LinkField;
 use Sheadawson\Linkable\Models\Link;
-use SilverStripe\Core\ClassInfo;
 use SilverStripe\Core\Injector\Injector;
 use SilverStripe\Forms\CheckboxSetField;
 use SilverStripe\Forms\GridField\GridField;
-use SilverStripe\Forms\GridField\GridFieldAddNewButton;
-use SilverStripe\Forms\GridField\GridFieldConfig_RecordEditor;
 use SilverStripe\Forms\GridField\GridFieldConfig_RelationEditor;
 use SilverStripe\Forms\LiteralField;
 use SilverStripe\ORM\DataObject;
 use Sunnysideup\Timeline\Model\Fields\TimelineNodeColour;
 use Sunnysideup\Timeline\Pages\TimelinePage;
-use Symbiote\GridFieldExtensions\GridFieldAddNewMultiClass;
-use Symbiote\GridFieldExtensions\GridFieldOrderableRows;
 use UncleCheese\DisplayLogic\Forms\Wrapper;
 
 /**
@@ -47,6 +42,7 @@ class TimelineEntry extends DataObject
     private static $plural_name = 'Time Line Entries';
 
     private static $table_name = 'TimelineEntry';
+
     //######################
     //## Model Section
     //######################
@@ -78,6 +74,7 @@ class TimelineEntry extends DataObject
     private static $owns = [
         'ReadMoreLink',
     ];
+
     private static $indexes = [
         'DateForOrdering' => true,    // for sortable gridfield
     ];
@@ -85,6 +82,7 @@ class TimelineEntry extends DataObject
     private static $default_sort = [
         'DateForOrdering' => 'DESC',
     ];
+
     //######################
     //## Field Names and Presentation Section
     //######################
@@ -94,6 +92,7 @@ class TimelineEntry extends DataObject
         'DateForOrdering' => 'Date for sort purposes',
         'Position' => 'Entry Position'
     ];
+
     private static $summary_fields = [
         'Title' => 'Date Title',
         'DateForOrdering' => 'Date for Sorting',
@@ -177,10 +176,12 @@ class TimelineEntry extends DataObject
         $fields->fieldByName('Root.TimelinePages')->setTitle('Shown on');
         return $fields;
     }
+
     public function EntryPosition(): string
     {
         return strtolower((string) $this->dbObject('Position'));
     }
+
     public function EntryType(): string
     {
         return strtolower(str_replace(' ', '-', $this->dbObject('EntryType')));
@@ -195,10 +196,12 @@ class TimelineEntry extends DataObject
     {
         return $this->EntryType !== 'Text Only' && $this->ReadMoreLink()->exists();
     }
+
     public function EntryTense(): string
     {
         return $this->dbObject('DateForOrdering') <= date('Y-m-d') ? 'past' : 'future';
     }
+
     public function IsAutoPosition(): bool
     {
         return $this->Position === 'Auto';

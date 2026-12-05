@@ -5,10 +5,8 @@ namespace Sunnysideup\Timeline\Model\CarouselItems\SubItems;
 use Sunnysideup\Timeline\Model\CarouselItems\RelatedDocumentsCarouselItem;
 use Sheadawson\Linkable\Forms\LinkField;
 use Sheadawson\Linkable\Models\Link;
-use SilverStripe\Assets\Image;
 use SilverStripe\Forms\TextField;
 use SilverStripe\ORM\DataObject;
-use Sunnysideup\PerfectCmsImages\Forms\PerfectCmsImagesUploadField;
 
 /**
  * Class \Sunnysideup\Timeline\Model\CarouselItems\SubItems\CarouselRelatedDocument
@@ -34,10 +32,12 @@ class CarouselRelatedDocument extends DataObject
         'SortOrder' => 'Int',
         'Description' => 'Varchar(255)',
     ];
+
     private static $has_one = [
         'RelatedDocumentsCarouselItem' => RelatedDocumentsCarouselItem::class,
         'RelatedDocumentLink' => Link::class,
     ];
+
     private static $owns = [
         'RelatedDocumentLink',
     ];
@@ -73,7 +73,8 @@ class CarouselRelatedDocument extends DataObject
         $fields->removeFieldFromTab('Root.Main', 'SortOrder');
         return $fields;
     }
-    public function forTemplate()
+
+    public function forTemplate(): string
     {
         return $this->renderWith('Sunnysideup/Timeline/Model/CarouselItems/SubItems/CarouselRelatedDocument');
     }
@@ -93,7 +94,7 @@ class CarouselRelatedDocument extends DataObject
      *
      * @uses DataExtension->onAfterWrite()
      */
-    public function onBeforeWrite()
+    protected function onBeforeWrite()
     {
         parent::onBeforeWrite();
         $this->Title = $this->RelatedDocumentLink()->Title;

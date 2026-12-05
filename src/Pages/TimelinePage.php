@@ -1,9 +1,10 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Sunnysideup\Timeline\Pages;
 
 use SilverStripe\Forms\GridField\GridFieldConfig_RelationEditor;
-use SilverStripe\CMS\Controllers\ContentController;
 use SilverStripe\Forms\FieldList;
 use Sunnysideup\Timeline\Model\TimelineEntry;
 use Page;
@@ -22,9 +23,11 @@ class TimelinePage extends Page
     private static $icon_class = 'font-icon-clock';
 
     private static $table_name = 'TimelinePage';
+
     private static $db = [
         'ShowAll' => 'Boolean',
     ];
+
     private static $many_many = [
         'TimelineEntries' => TimelineEntry::class,
     ];
