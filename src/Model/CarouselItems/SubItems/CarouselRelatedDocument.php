@@ -74,7 +74,7 @@ class CarouselRelatedDocument extends DataObject
         return $fields;
     }
 
-    public function forTemplate()
+    public function forTemplate(): string
     {
         return $this->renderWith('Sunnysideup/Timeline/Model/CarouselItems/SubItems/CarouselRelatedDocument');
     }
